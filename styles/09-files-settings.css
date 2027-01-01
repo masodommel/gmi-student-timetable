@@ -93,13 +93,19 @@
   counter-increment: step;
 }
 .install-steps li > span {
-  display: flex;
-  gap: 7px;
+  display: block;
+  position: relative;
+  padding-left: 1.5em;
 }
 .install-steps li > span::before {
+  position: absolute;
+  left: 0;
   content: counter(step) '.';
   color: var(--accent-text);
   font-weight: 700;
+}
+.install-steps.install-choices li > span {
+  padding-left: 0;
 }
 .install-choices li > span::before {
   content: none;
@@ -240,6 +246,10 @@ body:has(#install-dialog[open]) > :not(dialog) * {
 }
 .install-steps[data-phase] .ui-scrolled {
   will-change: transform;
+}
+/* Paused: drop any scroll in progress, so the ring is never over the wrong row. */
+.install-steps:not([data-phase]) .ui-scrolled {
+  transition: none;
 }
 /* Phases: 0 top of the menu, 1-3 scroll and settle, 4 ring, 5 tap, 6 rest, 7 fade out before starting over. */
 .install-steps[data-phase='0'] .ui-scrolled {

@@ -68,6 +68,10 @@ test('the pictures animate, pause, stop on close and respect reduced motion', as
       await expect(pause).toHaveText('Play animation');
       await expect(steps).not.toHaveAttribute('data-phase');
       await pause.click();
+      await expect(steps).toHaveAttribute('data-phase', '1');
+      await pause.click();
+      expect(await page.locator('.ui-scrolled').evaluate((item) => item.getAnimations().length)).toBe(0);
+      await pause.click();
       await expect(steps).toHaveAttribute('data-phase');
       await page.keyboard.press('Escape');
       await expect(steps).not.toHaveAttribute('data-phase');

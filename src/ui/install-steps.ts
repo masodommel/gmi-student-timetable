@@ -196,29 +196,21 @@ const safariFileMenu = draw(
     tap(69, 60, 160, 28, 7),
 );
 
+// Only the labels to tap are bold, so the steps can be skimmed.
 export const INSTALL_STEPS: Record<Platform, InstallStep[]> = {
   ios: [
-    { text: 'In Safari, tap the menu button beside the address.', pictures: [safariBar, olderSafariBar] },
-    { text: 'Tap Share.', pictures: [safariMenu, shareInBar] },
-    {
-      text: 'Scroll down and tap “Add to Home Screen”. If it’s missing, tap “Edit Actions” at the bottom to add it.',
-      pictures: [shareSheet],
-    },
-    {
-      text: 'Keep “Open as Web App” on, then tap “Add”. You may need to choose your class or lecturer once more.',
-      pictures: [addSheet],
-    },
+    { text: 'Tap <b>☰</b> or <b>⋯</b> (beside the address)', pictures: [safariBar, olderSafariBar] },
+    { text: 'Tap <b>Share</b>', pictures: [safariMenu, shareInBar] },
+    { text: 'Tap <b>Add to Home Screen</b> (scroll down)', pictures: [shareSheet] },
+    { text: 'Tap <b>Add</b>', pictures: [addSheet] },
   ],
   android: [
-    { text: 'In Chrome, tap ⋮ in the bottom bar. On some phones it’s at the top.', pictures: [chromeBar] },
-    {
-      text: 'Scroll down and tap “Install and create shortcut”. Older versions say “Add to Home screen”.',
-      pictures: [chromeMenu],
-    },
-    { text: 'Tap “Install”, then open it from your home screen.', pictures: [chromeInstall] },
+    { text: 'Tap <b>⋮</b> (bottom or top bar)', pictures: [chromeBar] },
+    { text: 'Tap <b>Install and create shortcut</b> (or <b>Add to Home screen</b>)', pictures: [chromeMenu] },
+    { text: 'Tap <b>Install</b>', pictures: [chromeInstall] },
   ],
   desktop: [
-    { text: 'In Chrome or Edge, select the install icon in the address bar.', pictures: [chromeAddress] },
-    { text: 'In Safari on a Mac, choose File, then “Add to Dock”.', pictures: [safariFileMenu] },
+    { text: 'Chrome or Edge: select the <b>install icon</b> in the address bar', pictures: [chromeAddress] },
+    { text: 'Safari on a Mac: choose <b>File</b>, then <b>Add to Dock</b>', pictures: [safariFileMenu] },
   ],
 };
