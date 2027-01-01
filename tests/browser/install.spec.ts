@@ -14,14 +14,21 @@ test('the manifest and its icons are served', async ({ page, request }) => {
 test('install steps match the device and return focus to settings', async ({ browser, baseURL }) => {
   for (const [userAgent, step] of [
     ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1', 'Add to Home Screen'],
-    ['Mozilla/5.0 (Linux; Android 15) Chrome/150.0 Mobile Safari/537.36', 'Install app'],
+    ['Mozilla/5.0 (Linux; Android 15) Chrome/150.0 Mobile Safari/537.36', 'Install and create shortcut'],
     ['Mozilla/5.0 (X11; Linux x86_64) Chrome/150.0 Safari/537.36', 'address bar'],
   ]) {
     const context = await browser.newContext({ userAgent, baseURL });
     const page = await context.newPage();
     await page.goto('./');
     await openSettings(page, 'Install app');
-    await expect(page.locator('#install-steps')).toContainText(step);
+    await expect(page.locator('#install-steps li > span').filter({ hasText: step })).toHaveCount(1);
+    const picture = page.locator('.install-picture').first();
+    const colours = new Set<string>();
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+      colours.add(await picture.evaluate((item) => getComputedStyle(item).backgroundColor));
+    }
+    expect(colours.size).toBe(2);
     await page.keyboard.press('Escape');
     await expect(page.locator('#settings-button')).toBeFocused();
     await context.close();

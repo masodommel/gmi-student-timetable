@@ -81,14 +81,147 @@
 }
 .install-steps {
   display: grid;
-  gap: 10px;
+  gap: 20px;
   margin: 0;
-  padding-left: 22px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.5;
+}
+.install-steps li {
+  counter-increment: step;
+}
+.install-steps li > span {
+  display: flex;
+  gap: 7px;
+}
+.install-steps li > span::before {
+  content: counter(step) '.';
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.install-choices li > span::before {
+  content: none;
 }
 .large-text .install-steps {
   font-size: 17px;
+}
+.install-picture {
+  --ui-back: #f2f2f7;
+  --ui-raised: #ffffff;
+  --ui-text: #000000;
+  --ui-dim: #6c6c70;
+  --ui-line: #d1d1d6;
+  --ui-blue: #007aff;
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 8px auto 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ui-back);
+}
+.look-android {
+  --ui-back: #e9eef6;
+  --ui-text: #1f1f1f;
+  --ui-dim: #5f6368;
+  --ui-line: #dadce0;
+  --ui-blue: #0b57d0;
+}
+.look-desktop {
+  --ui-back: #e3e5e8;
+  --ui-bar: #f6f6f6;
+  --ui-text: #1f1f1f;
+  --ui-line: #cfd1d4;
+}
+:root[data-theme='dark'] .install-picture {
+  --ui-back: #000000;
+  --ui-raised: #2c2c2e;
+  --ui-text: #ffffff;
+  --ui-dim: #a1a1a8;
+  --ui-line: #48484a;
+  --ui-blue: #0a84ff;
+}
+:root[data-theme='dark'] .look-android {
+  --ui-back: #131314;
+  --ui-raised: #2a2b2e;
+  --ui-text: #e3e3e3;
+  --ui-dim: #a8abb0;
+  --ui-blue: #a8c7fa;
+}
+:root[data-theme='dark'] .look-desktop {
+  --ui-back: #18191b;
+  --ui-bar: #35363a;
+  --ui-raised: #202124;
+  --ui-text: #e8eaed;
+}
+.install-picture text {
+  fill: var(--ui-text);
+  font-size: 14px;
+}
+.install-picture .ui-small {
+  font-size: 11.5px;
+}
+.install-picture .ui-tiny {
+  font-size: 10px;
+  font-weight: 700;
+}
+.install-picture .ui-dim {
+  fill: var(--ui-dim);
+}
+.install-picture .ui-strong {
+  font-weight: 600;
+}
+.install-picture .ui-middle {
+  text-anchor: middle;
+}
+.install-picture .ui-end {
+  text-anchor: end;
+}
+.install-picture text.ui-blue {
+  fill: var(--ui-blue);
+}
+.ui-raised {
+  fill: var(--ui-raised);
+  stroke: var(--ui-line);
+  stroke-width: 0.5;
+}
+.ui-outline {
+  fill: none;
+  stroke: var(--ui-line);
+}
+.ui-bar {
+  fill: var(--ui-bar);
+}
+.ui-selected {
+  fill: var(--ui-line);
+}
+.ui-switch {
+  fill: #34c759;
+}
+.ui-dot {
+  fill: var(--ui-text);
+}
+.ui-divider {
+  stroke: var(--ui-line);
+  stroke-width: 0.7;
+}
+.ui-icon {
+  fill: none;
+  stroke: var(--ui-text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-icon.ui-blue {
+  stroke: var(--ui-blue);
+}
+.ui-tap {
+  fill: none;
+  stroke: #f03340;
+  stroke-width: 2.5;
 }
 .settings-option {
   min-height: 52px;

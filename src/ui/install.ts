@@ -1,27 +1,11 @@
 import { elements } from './elements.js';
+import { INSTALL_STEPS, type Platform } from './install-steps.js';
 
 interface InstallPromptEvent extends Event {
   prompt(): Promise<unknown>;
 }
 
-const STEPS = {
-  ios: [
-    'Open this page in Safari.',
-    'Tap the Share button, then “Add to Home Screen”.',
-    'Tap “Add”. You may need to choose your class once more in the app.',
-  ],
-  android: [
-    'Open this page in Chrome.',
-    'Tap the ⋮ menu, then “Add to Home screen” or “Install app”.',
-    'Confirm to add it to your phone.',
-  ],
-  desktop: [
-    'In Chrome or Edge, select the install icon in the address bar.',
-    'In Safari on a Mac, choose File, then “Add to Dock”.',
-  ],
-};
-
-function platform(): keyof typeof STEPS {
+function platform(): Platform {
   const agent = navigator.userAgent;
   // iPads identify as Macs, but Macs have no touch screen.
   if (/iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return 'ios';
@@ -55,13 +39,12 @@ export function initInstall(openSteps: () => void): void {
       void prompt.prompt();
       return;
     }
-    elements.installSteps.replaceChildren(
-      ...STEPS[platform()].map((step) => {
-        const item = document.createElement('li');
-        item.textContent = step;
-        return item;
-      }),
-    );
+    const target = platform();
+    // Desktop entries are alternatives for different browsers, not steps in order.
+    elements.installSteps.classList.toggle('install-choices', target === 'desktop');
+    elements.installSteps.innerHTML = INSTALL_STEPS[target]
+      .map((step) => `<li><span>${step.text}</span>${step.pictures.join('')}</li>`)
+      .join('');
     openSteps();
   });
 }
