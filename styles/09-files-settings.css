@@ -125,6 +125,7 @@
 }
 .look-android {
   --ui-back: #e9eef6;
+  --ui-bar: #f6f8fc;
   --ui-text: #1f1f1f;
   --ui-dim: #5f6368;
   --ui-line: #dadce0;
@@ -145,9 +146,11 @@
   --ui-blue: #0a84ff;
 }
 :root[data-theme='dark'] .look-android {
-  --ui-back: #131314;
-  --ui-raised: #2a2b2e;
-  --ui-text: #e3e3e3;
+  --ui-back: #171d22;
+  --ui-bar: #222a31;
+  --ui-raised: #323a42;
+  --ui-line: #4a535b;
+  --ui-text: #dfe5ea;
   --ui-dim: #a8abb0;
   --ui-blue: #a8c7fa;
 }
@@ -217,6 +220,13 @@
 }
 .ui-icon.ui-blue {
   stroke: var(--ui-blue);
+}
+.ui-icon.ui-scroll {
+  stroke: #f03340;
+  stroke-width: 2.5;
+}
+.install-picture .ui-fit {
+  font-size: 12.5px;
 }
 .ui-tap {
   fill: none;

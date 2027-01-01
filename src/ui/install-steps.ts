@@ -24,6 +24,13 @@ const app = (x: number, y: number, size: number): string =>
   box(x, y, size, size, size * 0.22, 'ui-outline');
 
 // 20 by 20 icons.
+const LINES = 'M3 5.5h14M3 10h14M3 14.5h14';
+const ADD = 'M10 3v14M3 10h14';
+const DEVICES = 'M3 14V4.5h14M1 15.5h9M13 8h5v8h-5z';
+const ZOOM = 'M8.5 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM12.5 12.5 18 18M8.5 6v5M6 8.5h5';
+const NODES =
+  'M6.5 9 13.5 5M6.5 11l7 4M4.5 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM15.5 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM15.5 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z';
+const DOWN = 'M10 1v17M4 12l6 6 6-6';
 const BACK = 'M12.5 4 6.5 10l6 6';
 const FORWARD = 'M7.5 4l6 6-6 6';
 const RELOAD = 'M15.5 7.5A6 6 0 1 0 16 11M16 4v4h-4';
@@ -32,13 +39,9 @@ const BOOK = 'M10 5.5C8 4 5.5 4 2.5 4v11.5c3 0 5.5 0 7.5 1.5 2-1.5 4.5-1.5 7.5-1
 const TABS = 'M3 7h10v10H3zM7 7V3h10v10h-4';
 const PLUS =
   'M5.5 3h9A2.5 2.5 0 0 1 17 5.5v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 3 14.5v-9A2.5 2.5 0 0 1 5.5 3ZM10 6.5v7M6.5 10h7';
-const FIND = 'M4 2.5h8l4 4v5M4 2.5v15h5M11 13a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M15.5 15l2.5 2.5';
-const PEN = 'M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16ZM7.5 14l1-4L10 6.5 11.5 10l1 4';
 const HOME = 'M3 9.5 10 3.5l7 6M5 8.5V17h3.5v-5h3v5H15V8.5';
 const PHONE_ADD =
   'M15 12v4.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 5 16.5v-13A1.5 1.5 0 0 1 6.5 2H9M14 2v7M11 6.5l3 3 3-3';
-const TRANSLATE = 'M2.5 5h9M7 3v2M10 5c-1 4-4 6.5-7 7.5M4.5 7.5c1 2 3 4 5 4.5M10.5 17.5l3.5-9 3.5 9M11.7 14.5h4.6';
-const SCREEN = 'M2.5 4h15v10h-15zM7 17h6M10 14v3';
 const INSTALL = 'M9 3.5H2.5V14h15v-3M7 17h6M14 2v6.5M11 6l3 3 3-3';
 const STAR = 'm10 3 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.3l5-.7Z';
 
@@ -51,33 +54,40 @@ const dots = (x: number, y: number, vertical: boolean): string =>
     .join('');
 const caption = (content: string): string => text(150, 15, content, 'ui-small ui-dim ui-middle');
 
+// iOS 27: the menu is inside the address bar, on the left.
 const safariBar = draw(
   'ios',
-  70,
-  box(14, 15, 40, 40, 20, 'ui-raised') +
-    icon(24, 25, BACK) +
-    box(62, 15, 176, 40, 20, 'ui-raised') +
-    text(76, 39, 'gmi-student-timetable…', 'ui-small') +
-    icon(212, 25, RELOAD) +
-    box(246, 15, 40, 40, 20, 'ui-raised') +
-    dots(266, 35, false) +
-    tap(243, 12, 46, 46, 23),
-);
-const safariMenu = draw(
-  'ios',
-  92,
-  box(50, 8, 200, 100, 18, 'ui-raised') +
-    icon(64, 20, SHARE) +
-    text(96, 35, 'Share') +
-    divider(96, 50, 140) +
-    icon(64, 61, BOOK) +
-    text(96, 76, 'Add to Bookmarks') +
-    tap(54, 12, 192, 36, 14),
+  76,
+  caption('iOS 27') +
+    box(14, 26, 40, 40, 20, 'ui-raised') +
+    icon(24, 36, BACK) +
+    box(64, 26, 260, 40, 20, 'ui-raised') +
+    icon(75, 36, LINES) +
+    text(112, 50, HOST, 'ui-small') +
+    tap(68, 29, 34, 34, 17),
 );
 const olderSafariBar = draw(
   'ios',
+  76,
+  caption('iOS 26') +
+    box(14, 26, 40, 40, 20, 'ui-raised') +
+    icon(24, 36, BACK) +
+    box(62, 26, 176, 40, 20, 'ui-raised') +
+    text(76, 50, 'gmi-student-timetable…', 'ui-small') +
+    icon(212, 36, RELOAD) +
+    box(246, 26, 40, 40, 20, 'ui-raised') +
+    dots(266, 46, false) +
+    tap(243, 23, 46, 46, 23),
+);
+const safariMenu = draw(
+  'ios',
+  60,
+  box(50, -20, 200, 100, 0, 'ui-raised') + icon(64, 20, SHARE) + text(96, 35, 'Share') + tap(54, 11, 192, 38, 14),
+);
+const shareInBar = draw(
+  'ios',
   74,
-  caption('Older iPhones') +
+  caption('If Share is already in the bar') +
     box(0, 24, 300, 60, 0, 'ui-raised') +
     icon(22, 38, BACK, 'ui-icon ui-blue') +
     icon(81, 38, FORWARD, 'ui-icon ui-blue') +
@@ -88,17 +98,11 @@ const olderSafariBar = draw(
 );
 const shareSheet = draw(
   'ios',
-  136,
-  box(14, -14, 272, 164, 14, 'ui-raised') +
-    text(30, 28, 'Find on Page') +
-    icon(252, 13, FIND) +
-    divider(30, 46, 256) +
-    text(30, 73, 'Add to Home Screen') +
-    icon(252, 58, PLUS) +
-    divider(30, 90, 256) +
-    text(30, 118, 'Markup') +
-    icon(252, 103, PEN) +
-    tap(18, 48, 264, 40, 10),
+  60,
+  box(14, -14, 272, 90, 0, 'ui-raised') +
+    text(30, 35, 'Add to Home Screen') +
+    icon(252, 20, PLUS) +
+    tap(18, 10, 264, 40, 10),
 );
 const addSheet = draw(
   'ios',
@@ -119,26 +123,36 @@ const addSheet = draw(
 
 const chromeBar = draw(
   'android',
-  64,
-  icon(14, 22, HOME) +
-    box(46, 12, 168, 40, 20, 'ui-raised') +
-    text(62, 36, 'gmi-student-timetable…', 'ui-small') +
-    box(226, 23, 18, 18, 4, 'ui-icon') +
-    text(235, 36, '1', 'ui-tiny ui-middle') +
-    dots(272, 32, true) +
-    tap(253, 11, 38, 42, 14),
+  60,
+  box(0, 0, 300, 60, 0, 'ui-bar') +
+    icon(27, 20, HOME) +
+    icon(102, 20, ADD) +
+    box(179, 21, 18, 18, 4, 'ui-icon') +
+    text(188, 34, '1', 'ui-tiny ui-middle') +
+    dots(263, 30, true) +
+    tap(242, 9, 42, 42, 14),
 );
 const chromeMenu = draw(
   'android',
-  140,
-  box(28, -14, 244, 168, 14, 'ui-raised') +
-    icon(44, 14, TRANSLATE) +
-    text(80, 29, 'Translate…') +
-    icon(44, 60, PHONE_ADD) +
-    text(80, 75, 'Install and create shortcut') +
-    icon(44, 106, SCREEN) +
-    text(80, 121, 'Desktop site') +
-    tap(33, 49, 234, 42, 10),
+  142,
+  box(40, -14, 220, 170, 0, 'ui-raised') +
+    icon(56, 11, DEVICES) +
+    text(92, 26, 'Recent tabs') +
+    divider(54, 42, 192) +
+    icon(56, 53, ZOOM) +
+    text(92, 68, 'Zoom') +
+    divider(54, 84, 192) +
+    icon(56, 95, NODES) +
+    text(92, 110, 'Share') +
+    icon(224, 60, DOWN, 'ui-icon ui-scroll'),
+);
+const chromeInstallRow = draw(
+  'android',
+  60,
+  box(40, -14, 220, 90, 0, 'ui-raised') +
+    icon(56, 20, PHONE_ADD) +
+    text(90, 35, 'Install and create shortcut', 'ui-fit') +
+    tap(44, 10, 212, 40, 10),
 );
 const chromeInstall = draw(
   'android',
@@ -183,14 +197,21 @@ const safariFileMenu = draw(
 
 export const INSTALL_STEPS: Record<Platform, InstallStep[]> = {
   ios: [
-    { text: 'In Safari, tap ⋯ next to the address.', pictures: [safariBar] },
-    { text: 'Tap Share. On older iPhones, it’s already in the bottom bar.', pictures: [safariMenu, olderSafariBar] },
-    { text: 'Scroll down and tap “Add to Home Screen”.', pictures: [shareSheet] },
-    { text: 'Tap “Add”. You may need to choose your class once more.', pictures: [addSheet] },
+    { text: 'In Safari, tap the menu button beside the address.', pictures: [safariBar, olderSafariBar] },
+    { text: 'Tap Share.', pictures: [safariMenu, shareInBar] },
+    {
+      text: 'Scroll down and tap “Add to Home Screen”. If it’s missing, tap “Edit Actions” at the bottom to add it.',
+      pictures: [shareSheet],
+    },
+    {
+      text: 'Keep “Open as Web App” on, then tap “Add”. You may need to choose your class or lecturer once more.',
+      pictures: [addSheet],
+    },
   ],
   android: [
     { text: 'In Chrome, tap ⋮ in the bottom bar. On some phones it’s at the top.', pictures: [chromeBar] },
-    { text: 'Tap “Install and create shortcut” or “Add to Home screen”.', pictures: [chromeMenu] },
+    { text: 'Scroll down the menu, past Share.', pictures: [chromeMenu] },
+    { text: 'Tap “Install and create shortcut” or “Add to Home screen”.', pictures: [chromeInstallRow] },
     { text: 'Tap “Install”, then open it from your home screen.', pictures: [chromeInstall] },
   ],
   desktop: [
