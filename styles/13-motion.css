@@ -192,6 +192,12 @@
   }
 }
 
+/* The class and lecturer picker opens and closes instantly: animating its long list is slow on phones. */
+#class-dialog,
+#class-dialog::backdrop {
+  transition: none;
+  will-change: auto;
+}
 .browse-mode {
   transition:
     background-color 0.18s ease,

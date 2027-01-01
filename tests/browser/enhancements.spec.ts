@@ -69,6 +69,33 @@ test('interaction animations are prewarmed and the mobile picker switches withou
   await expect.poll(() => page.evaluate(() => Boolean((window as PrewarmState).prewarmSeen))).toBe(true);
   expect(await page.evaluate(() => Boolean((window as PrewarmState).swapSeen))).toBe(false);
 });
+test('the picker opens and closes without sliding', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('./?class=99178435&week=2026-10-19');
+    await expect(page.locator('.lesson:visible').first()).toBeVisible();
+    const running = await page.evaluate(async () => {
+      const dialog = document.querySelector<HTMLDialogElement>('#class-dialog')!;
+      const frame = () => new Promise(requestAnimationFrame);
+      const count = () =>
+        document.getAnimations().filter((item) => {
+          const target = (item.effect as KeyframeEffect).target;
+          return target === dialog;
+        }).length;
+      const trigger = [...document.querySelectorAll<HTMLElement>('#class-button, #compact-class-button')];
+      trigger.find((item) => item.offsetWidth)!.click();
+      await frame();
+      const counts = [count()];
+      await frame();
+      counts.push(count());
+      dialog.close();
+      await frame();
+      counts.push(count());
+      return counts;
+    });
+    expect(running).toEqual([0, 0, 0]);
+  }
+});
 test('mode switches keep focus, show progress and settle on the latest mode', async ({ page }) => {
   const manifest = await readManifest();
   await page.setViewportSize({ width: 412, height: 915 });
