@@ -11,6 +11,7 @@ export const elements = {
   installButton: byId<HTMLButtonElement>('install-button'),
   installDialog: byId<HTMLDialogElement>('install-dialog'),
   installSteps: byId('install-steps'),
+  installPause: byId('install-pause'),
   accessibilityButton: byId<HTMLButtonElement>('accessibility-button'),
   accessibilityDialog: byId<HTMLDialogElement>('accessibility-dialog'),
   themeToggle: byId<HTMLButtonElement>('theme-toggle'),

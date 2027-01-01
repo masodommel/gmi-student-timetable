@@ -19,6 +19,30 @@ function runningAsApp(): boolean {
   );
 }
 
+// A slow timer moves the pictures between a few fixed looks, so phones do no work in between.
+// Without a phase they rest on the finished look: menu scrolled, button ringed.
+const PHASES = 6;
+const PHASE_TIME = 850;
+let timer = 0;
+
+function playPictures(): void {
+  let phase = 0;
+  const show = (): void => {
+    if (!document.hidden) elements.installSteps.dataset.phase = String(phase++ % PHASES);
+  };
+  window.clearInterval(timer);
+  show();
+  timer = window.setInterval(show, PHASE_TIME);
+  elements.installPause.textContent = 'Pause animation';
+}
+
+function stopPictures(): void {
+  window.clearInterval(timer);
+  timer = 0;
+  delete elements.installSteps.dataset.phase;
+  elements.installPause.textContent = 'Play animation';
+}
+
 let installPrompt: InstallPromptEvent | null = null;
 
 export function initInstall(openSteps: () => void): void {
@@ -31,6 +55,11 @@ export function initInstall(openSteps: () => void): void {
     installPrompt = null;
     elements.installButton.hidden = true;
   });
+  elements.installPause.addEventListener('click', () => {
+    if (timer) stopPictures();
+    else playPictures();
+  });
+  elements.installDialog.addEventListener('close', stopPictures);
   elements.installButton.addEventListener('click', () => {
     if (installPrompt) {
       const prompt = installPrompt;
@@ -45,6 +74,11 @@ export function initInstall(openSteps: () => void): void {
     elements.installSteps.innerHTML = INSTALL_STEPS[target]
       .map((step) => `<li><span>${step.text}</span>${step.pictures.join('')}</li>`)
       .join('');
+    const still =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.querySelector('.reduce-motion') !== null;
+    elements.installPause.hidden = still;
     openSteps();
+    if (!still) playPictures();
   });
 }

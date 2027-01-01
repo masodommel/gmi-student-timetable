@@ -26,11 +26,6 @@ const app = (x: number, y: number, size: number): string =>
 // 20 by 20 icons.
 const LINES = 'M3 5.5h14M3 10h14M3 14.5h14';
 const ADD = 'M10 3v14M3 10h14';
-const DEVICES = 'M3 14V4.5h14M1 15.5h9M13 8h5v8h-5z';
-const ZOOM = 'M8.5 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM12.5 12.5 18 18M8.5 6v5M6 8.5h5';
-const NODES =
-  'M6.5 9 13.5 5M6.5 11l7 4M4.5 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM15.5 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM15.5 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z';
-const DOWN = 'M10 1v17M4 12l6 6 6-6';
 const BACK = 'M12.5 4 6.5 10l6 6';
 const FORWARD = 'M7.5 4l6 6-6 6';
 const RELOAD = 'M15.5 7.5A6 6 0 1 0 16 11M16 4v4h-4';
@@ -40,8 +35,15 @@ const TABS = 'M3 7h10v10H3zM7 7V3h10v10h-4';
 const PLUS =
   'M5.5 3h9A2.5 2.5 0 0 1 17 5.5v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 3 14.5v-9A2.5 2.5 0 0 1 5.5 3ZM10 6.5v7M6.5 10h7';
 const HOME = 'M3 9.5 10 3.5l7 6M5 8.5V17h3.5v-5h3v5H15V8.5';
-const PHONE_ADD =
-  'M15 12v4.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 5 16.5v-13A1.5 1.5 0 0 1 6.5 2H9M14 2v7M11 6.5l3 3 3-3';
+const DEVICES = 'M3 14V4.5h14M1 15.5h9M13 8h5v8h-5z';
+const ZOOM = 'M8.5 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM12.5 12.5 18 18M8.5 6v5M6 8.5h5';
+const NODES =
+  'M6.5 9 13.5 5M6.5 11l7 4M4.5 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM15.5 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM15.5 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z';
+const FIND = 'M5 2h7l4 4v12H4V3a1 1 0 0 1 1-1ZM10 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM12 12.5l3 3';
+const TRANSLATE = 'M2.5 5h9M7 3v2M10 5c-1 4-4 6.5-7 7.5M4.5 7.5c1 2 3 4 5 4.5M10.5 17.5l3.5-9 3.5 9M11.7 14.5h4.6';
+const READING =
+  'M6 2h8a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 14 18H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 2ZM7.5 7h5M7.5 10h5M7.5 13h3';
+const SCREEN = 'M2 3.5h16V14H2zM7 17h6M10 14v3';
 const INSTALL = 'M9 3.5H2.5V14h15v-3M7 17h6M14 2v6.5M11 6l3 3 3-3';
 const STAR = 'm10 3 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.3l5-.7Z';
 
@@ -132,27 +134,26 @@ const chromeBar = draw(
     dots(263, 30, true) +
     tap(242, 9, 42, 42, 14),
 );
+// Rows in Chrome's own order. The still picture is already scrolled, so it also works without motion.
+const MENU_ROWS: [label: string, icon: string, endsGroup?: boolean][] = [
+  ['Recent tabs', DEVICES, true],
+  ['Zoom', ZOOM, true],
+  ['Share…', NODES],
+  ['Find in page', FIND],
+  ['Translate…', TRANSLATE],
+  ['Show Reading mode', READING],
+  ['Install and create shortcut', INSTALL],
+  ['Desktop site', SCREEN],
+];
 const chromeMenu = draw(
   'android',
-  142,
-  box(40, -14, 220, 170, 0, 'ui-raised') +
-    icon(56, 11, DEVICES) +
-    text(92, 26, 'Recent tabs') +
-    divider(54, 42, 192) +
-    icon(56, 53, ZOOM) +
-    text(92, 68, 'Zoom') +
-    divider(54, 84, 192) +
-    icon(56, 95, NODES) +
-    text(92, 110, 'Share') +
-    icon(224, 60, DOWN, 'ui-icon ui-scroll'),
-);
-const chromeInstallRow = draw(
-  'android',
-  60,
-  box(40, -14, 220, 90, 0, 'ui-raised') +
-    icon(56, 20, PHONE_ADD) +
-    text(90, 35, 'Install and create shortcut', 'ui-fit') +
-    tap(44, 10, 212, 40, 10),
+  144,
+  box(30, -14, 240, 172, 0, 'ui-raised') +
+    `<g class="ui-scrolled">${MENU_ROWS.map(([label, path, endsGroup], index) => {
+      const y = index * 40 - 212;
+      return icon(46, y + 10, path) + text(82, y + 25, label) + (endsGroup ? divider(44, y + 40, 212) : '');
+    }).join('')}${box(239, 79, 16, 16, 2, 'ui-icon')}</g>` +
+    `<g class="ui-press">${tap(34, 29, 232, 38, 10)}</g>`,
 );
 const chromeInstall = draw(
   'android',
@@ -210,8 +211,10 @@ export const INSTALL_STEPS: Record<Platform, InstallStep[]> = {
   ],
   android: [
     { text: 'In Chrome, tap ⋮ in the bottom bar. On some phones it’s at the top.', pictures: [chromeBar] },
-    { text: 'Scroll down the menu, past Share.', pictures: [chromeMenu] },
-    { text: 'Tap “Install and create shortcut” or “Add to Home screen”.', pictures: [chromeInstallRow] },
+    {
+      text: 'Scroll down and tap “Install and create shortcut”. Older versions say “Add to Home screen”.',
+      pictures: [chromeMenu],
+    },
     { text: 'Tap “Install”, then open it from your home screen.', pictures: [chromeInstall] },
   ],
   desktop: [

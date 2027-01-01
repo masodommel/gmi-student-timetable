@@ -49,3 +49,29 @@ test('an available browser prompt is used instead of the steps', async ({ page }
   await page.locator('#settings-button').click();
   await expect(page.locator('#install-button')).toBeHidden();
 });
+
+test('the pictures animate, pause, stop on close and respect reduced motion', async ({ browser, baseURL }) => {
+  const userAgent = 'Mozilla/5.0 (Linux; Android 15) Chrome/150.0 Mobile Safari/537.36';
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    const context = await browser.newContext({ userAgent, baseURL, reducedMotion });
+    const page = await context.newPage();
+    await page.goto('./');
+    await openSettings(page, 'Install app');
+    const steps = page.locator('#install-steps');
+    const pause = page.locator('#install-pause');
+    if (reducedMotion === 'reduce') {
+      await expect(pause).toBeHidden();
+      await expect(steps).not.toHaveAttribute('data-phase');
+    } else {
+      await expect(steps).toHaveAttribute('data-phase', '4');
+      await pause.click();
+      await expect(pause).toHaveText('Play animation');
+      await expect(steps).not.toHaveAttribute('data-phase');
+      await pause.click();
+      await expect(steps).toHaveAttribute('data-phase');
+      await page.keyboard.press('Escape');
+      await expect(steps).not.toHaveAttribute('data-phase');
+    }
+    await context.close();
+  }
+});
