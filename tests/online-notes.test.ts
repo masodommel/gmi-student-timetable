@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sourceSaysOnline } from '../src/timetable/notes.js';
+import { sourceNoteKind, sourceSaysOnline } from '../src/timetable/notes.js';
 test('online labels need explicit source notes and never follow missing rooms', () => {
   const onlineNotes = [
     'Online Class',
@@ -36,4 +36,22 @@ test('online labels need explicit source notes and never follow missing rooms', 
   for (const note of offlineNotes) assert.equal(sourceSaysOnline({ note }), false, note);
 
   assert.equal(sourceSaysOnline({ room: 'Online' }), false);
+});
+
+test('assessment labels describe the session and ignore bracketed reasons', () => {
+  const kinds: [string, string | null][] = [
+    ['Online Final Assessment', 'Assessment'],
+    ['Final Assessment (Online)', 'Assessment'],
+    ['Practical Final Exam', 'Exam'],
+    ['TEST 1', 'Test'],
+    ['Online Mini Project', 'Project'],
+    ['Mini Project Presentation', 'Project'],
+    ['Presentation', 'Presentation'],
+    ['Replacement Class (Exam)', null],
+    ['Online Replacement Class (FYP)', null],
+    ['Exam cancelled', null],
+    ['Test preparation', null],
+    ['', null],
+  ];
+  for (const [note, kind] of kinds) assert.equal(sourceNoteKind({ note }), kind, note);
 });

@@ -179,6 +179,25 @@
   border: 1px solid var(--accent-line);
   font-size: 11px;
 }
+.badge.kind-badge,
+:root[data-theme='dark'] .badge.kind-badge {
+  background: #6741d9;
+  color: #fff;
+  border-color: #6741d9;
+}
+.lesson .badge.kind-badge {
+  margin: 0 0 7px;
+}
+/* Trim the font's own ascent/descent space so the label sits exactly mid-badge in any font. */
+@supports (text-box: trim-both cap alphabetic) {
+  .badge.kind-badge,
+  .lesson .badge.kind-badge {
+    display: inline-block;
+    padding: 6px 7px;
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+  }
+}
 .amber {
   background: var(--warning-soft);
   color: var(--warning-text);

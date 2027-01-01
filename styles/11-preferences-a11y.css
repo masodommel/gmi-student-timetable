@@ -76,6 +76,10 @@
 .large-text .mode-badge {
   font-size: 15px;
 }
+.large-text .badge.kind-badge,
+.large-text .agenda-events .lesson .badge.kind-badge {
+  font-size: 14px;
+}
 .high-contrast {
   --ink: #0b0c0e;
   --muted: #212529;
