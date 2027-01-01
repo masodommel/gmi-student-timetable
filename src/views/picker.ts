@@ -1,4 +1,4 @@
-import { classCache, choices, lecturerCache, rememberClass, state, updateUrl } from '../state.js';
+import { classCache, choices, lecturerCache, rememberSelection, state, updateUrl } from '../state.js';
 import { classDetails, searchClasses } from '../timetable/class-search.js';
 import { clampWeek, escapeHtml as esc, localToday } from '../timetable/core.js';
 import type { ClassDataset, ClassRecord, Manifest, SearchResult } from '../timetable/types.js';
@@ -264,7 +264,7 @@ export async function selectClass(id: string, { preserveWeek = true }: { preserv
   state.query = '';
   elements.subjectSearch.value = '';
   if (!preserveWeek) state.week = clampWeek(localToday(), manifest.planningStart, manifest.planningEnd);
-  if (mode === 'class') rememberClass(id);
+  rememberSelection(mode, id);
   updateUrl();
   window.clearTimeout(modeRenderTimer);
   pendingRender = false;

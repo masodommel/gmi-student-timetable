@@ -29,6 +29,7 @@ export interface AppState {
 }
 
 export const CLASS_STORAGE_KEY = 'gmi-student-class';
+export const LECTURER_STORAGE_KEY = 'gmi-student-lecturer';
 export const SEEN_REVISION_STORAGE_KEY = 'timetable-seen-revision';
 export const VIEW_COOKIE = 'gmi-view';
 
@@ -115,13 +116,15 @@ export function resetToProvided(): void {
   classCache.clear();
 }
 
-export function storedClassId(): string {
-  return readStored(CLASS_STORAGE_KEY) || '';
+export function storedId(mode: Mode): string {
+  return readStored(mode === 'lecturer' ? LECTURER_STORAGE_KEY : CLASS_STORAGE_KEY) || '';
 }
 
-export function rememberClass(id: string): void {
+// A stored lecturer means the lecturer view was used last, so choosing a class clears it.
+export function rememberSelection(mode: Mode, id: string): void {
   if (state.localFile) return;
-  writeStored(CLASS_STORAGE_KEY, id);
+  writeStored(LECTURER_STORAGE_KEY, mode === 'lecturer' ? id : '');
+  if (mode === 'class') writeStored(CLASS_STORAGE_KEY, id);
 }
 
 export function scheduleUrl(): URL | null {

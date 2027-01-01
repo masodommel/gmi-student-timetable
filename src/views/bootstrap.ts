@@ -1,4 +1,4 @@
-import { choices, state, storedClassId } from '../state.js';
+import { choices, state, storedId } from '../state.js';
 import { addDays, clampWeek, localToday, validDate } from '../timetable/core.js';
 import type { Manifest } from '../timetable/types.js';
 import { fetchJson } from '../ui/http.js';
@@ -23,8 +23,10 @@ export async function initialize(): Promise<void> {
     state.week = clampWeek(validDate(date) ? date : localToday(), manifest.planningStart, manifest.planningEnd);
     const today = localToday();
     state.day = today >= state.week && today <= addDays(state.week, 6) ? today : state.week;
-    state.mode = query.has('lecturer') ? 'lecturer' : 'class';
-    const id = query.get(state.mode) || (state.mode === 'class' ? storedClassId() : '');
+    const lecturerId = query.get('lecturer') || (query.has('class') ? '' : storedId('lecturer'));
+    const openLecturer = query.has('lecturer') || manifest.lecturers.some((item) => item.id === lecturerId);
+    state.mode = openLecturer ? 'lecturer' : 'class';
+    const id = openLecturer ? lecturerId : query.get('class') || storedId('class');
     if (choices().some((item) => item.id === id)) await selectClass(id);
     else render();
     warmClassPicker();
