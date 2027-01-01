@@ -21,7 +21,7 @@ function runningAsApp(): boolean {
 
 // A slow timer moves the pictures between a few fixed looks, so phones do no work in between.
 // Without a phase they rest on the finished look: menu scrolled, button ringed.
-const PHASES = 6;
+const PHASES = 8;
 const PHASE_TIME = 850;
 let timer = 0;
 
