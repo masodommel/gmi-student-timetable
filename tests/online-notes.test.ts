@@ -14,6 +14,9 @@ test('online labels need explicit source notes and never follow missing rooms', 
     'Replacement Class (Online Class)',
     'Replacement Class (online) MaulidurRasul',
     'Online - CNC & MEM CLASS ONLY',
+    'Online Final Assessment',
+    'Final Assessment (Online)',
+    'Online Mini Project',
   ];
   for (const note of onlineNotes) assert.equal(sourceSaysOnline({ note }), true, note);
 

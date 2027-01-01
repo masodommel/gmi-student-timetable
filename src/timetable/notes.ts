@@ -1,8 +1,7 @@
+const ONLINE = /(?:^|[-:(])\s*online\b/i;
+const RULED_OUT = /\b(?:not|no|non|offline|cancel(?:led|ed)|postponed|preparation|quiz)\b/i;
+
 export function sourceSaysOnline(event: { note?: string | null; room?: string | null }): boolean {
-  const note = String(event.note || '').trim();
-  if (/\b(not online|no online|offline|cancelled|canceled)\b/i.test(note)) return false;
-  return (
-    /^online(?:\s+(?:replacement\s+)?class)?\s*(?:$|[-:(]|via\b|\d{1,2}\/\d{1,2}\b)/i.test(note) ||
-    /\b(?:class|lesson)\s*(?::\s*online\b|\(\s*online(?:\s+class)?\s*\))/i.test(note)
-  );
+  const note = String(event.note || '');
+  return ONLINE.test(note) && !RULED_OUT.test(note);
 }
