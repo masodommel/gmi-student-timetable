@@ -248,16 +248,6 @@ export function openClassPicker(): void {
   elements.classSearch.focus({ preventScroll: true });
 }
 
-const SWAP_CLASS = 'picker-swap';
-
-function animatePickerSwap(mode: 'class' | 'lecturer'): void {
-  const dialog = elements.classDialog;
-  if (dialog.classList.contains(SWAP_CLASS)) return;
-  dialog.dataset.pickerSwap = mode === 'lecturer' ? 'next' : 'previous';
-  dialog.classList.add(SWAP_CLASS);
-  window.setTimeout(() => dialog.classList.remove(SWAP_CLASS), 400);
-}
-
 export async function selectClass(id: string, { preserveWeek = true }: { preserveWeek?: boolean } = {}): Promise<void> {
   const selected = choices().find((item) => item.id === id);
   const pickerOpen = elements.classDialog.open;
@@ -323,7 +313,6 @@ function switchMode(mode: 'class' | 'lecturer', button: HTMLButtonElement): void
   renderModeChrome({ dialogOnly: true });
   prepareClassPicker();
   renderClassResults({ defer: true });
-  animatePickerSwap(mode);
   pendingRender = true;
   const generation = ++modeRenderGeneration;
   window.clearTimeout(modeRenderTimer);

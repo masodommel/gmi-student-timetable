@@ -6,7 +6,6 @@ const PREWARM_ANIMATIONS = [
   'notice-in',
   'toast-in',
   'mobile-export-in',
-  'picker-swap-in',
   'theme-toggle-switch',
   'theme-icon-switch',
 ] as const;

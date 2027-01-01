@@ -192,22 +192,6 @@
   }
 }
 
-@keyframes picker-swap-in {
-  from {
-    opacity: 0;
-    transform: translateX(var(--picker-swap-offset, 12px));
-  }
-}
-#class-dialog[data-picker-swap='previous'] {
-  --picker-swap-offset: -12px;
-}
-#class-dialog.picker-swap
-  :is(#class-dialog-title, .dialog-description, .class-search, .class-filters, .class-results-toolbar, .class-results) {
-  animation: picker-swap-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-#class-dialog.picker-swap #class-results {
-  animation-duration: 0.32s;
-}
 .browse-mode {
   transition:
     background-color 0.18s ease,
@@ -217,12 +201,6 @@
 }
 .browse-mode:active {
   transform: scale(0.97);
-}
-@media (max-width: 700px) {
-  #class-dialog.picker-swap
-    :is(#class-dialog-title, .dialog-description, .class-search, .class-filters, .class-results-toolbar) {
-    animation-duration: 0.2s;
-  }
 }
 .motion-prewarm {
   position: fixed;
@@ -261,9 +239,6 @@
 }
 .motion-prewarm [data-motion-prewarm='mobile-export-in'] {
   animation: mobile-export-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.motion-prewarm [data-motion-prewarm='picker-swap-in'] {
-  animation: picker-swap-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .motion-prewarm [data-motion-prewarm='theme-toggle-switch'] {
   animation: theme-toggle-switch 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;

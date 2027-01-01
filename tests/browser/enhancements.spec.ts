@@ -39,7 +39,7 @@ test('mobile source status sits inside the browse bar without the book icon', as
   expect(revision.y + revision.height).toBeLessThanOrEqual(browse.y + browse.height);
   await expect(page.locator('.mobile-source-group')).toHaveCSS('display', 'flex');
 });
-test('interaction animations are prewarmed and the mobile picker swap animates', async ({ page }) => {
+test('interaction animations are prewarmed and the mobile picker switches without animating', async ({ page }) => {
   type PrewarmState = Window & { prewarmSeen?: boolean; swapSeen?: boolean };
   await page.addInitScript(() => {
     const state = window as PrewarmState;
@@ -48,7 +48,8 @@ test('interaction animations are prewarmed and the mobile picker swap animates',
     document.addEventListener(
       'animationstart',
       (event) => {
-        if ((event as AnimationEvent).animationName === 'picker-swap-in') state.swapSeen = true;
+        const target = event.target as Element;
+        if (target.closest('#class-dialog') && !target.closest('.skeleton-row')) state.swapSeen = true;
       },
       true,
     );
@@ -63,8 +64,10 @@ test('interaction animations are prewarmed and the mobile picker swap animates',
   await page.goto('./?class=99178435&week=2026-10-19');
   await page.locator('#compact-class-button').click();
   await page.locator('#lecturer-mode').click();
-  await expect.poll(() => page.evaluate(() => Boolean((window as PrewarmState).swapSeen))).toBe(true);
+  await expect(page.locator('#class-dialog-title')).toHaveText('Find a Lecturer');
+  await expect(page.locator('#class-results')).not.toHaveAttribute('aria-busy', 'true');
   await expect.poll(() => page.evaluate(() => Boolean((window as PrewarmState).prewarmSeen))).toBe(true);
+  expect(await page.evaluate(() => Boolean((window as PrewarmState).swapSeen))).toBe(false);
 });
 test('mode switches keep focus, show progress and settle on the latest mode', async ({ page }) => {
   const manifest = await readManifest();
@@ -118,6 +121,8 @@ test('cookie notice opens the privacy policy', async ({ page }) => {
   await page.goto('./?class=99178435&week=2026-10-19');
   await expect(page.locator('.site-footer')).toContainText('Cookie notice.');
   await expect(page.locator('.below-planner')).toHaveCount(0);
+  await expect(page.locator('.site-footer')).toHaveCSS('border-top-width', '0px');
+  await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.site-footer')).toHaveCSS('border-top-width', '0px');
   await page.locator('#privacy-button').click();
   await expect(page.getByRole('heading', { name: 'Privacy policy' })).toBeVisible();
