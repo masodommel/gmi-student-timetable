@@ -76,6 +76,20 @@
   gap: 9px;
   margin-top: 4px;
 }
+.settings-option[hidden] {
+  display: none;
+}
+.install-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.large-text .install-steps {
+  font-size: 17px;
+}
 .settings-option {
   min-height: 52px;
   display: flex;

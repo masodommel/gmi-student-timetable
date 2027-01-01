@@ -1,6 +1,7 @@
 import { openDialog } from '../views/shell.js';
 import { readCookie, writeCookie } from './cookies.js';
 import { elements } from './elements.js';
+import { initInstall } from './install.js';
 
 const RAIL_COOKIE = 'gmi-rail';
 
@@ -29,12 +30,14 @@ const SETTINGS_OPTIONS = [
   [elements.accessibilityButton, elements.accessibilityDialog],
   [elements.qualityButton, elements.aboutDialog],
   [elements.openFileButton, elements.fileDialog],
+  [elements.installButton, elements.installDialog],
 ] as Array<[HTMLButtonElement, HTMLDialogElement]>;
 
 const returnToSettings = new Set<HTMLDialogElement>();
 
 export function initSettings(): void {
   elements.settingsButton.addEventListener('click', () => openDialog(elements.settingsDialog));
+  initInstall(() => openDialog(elements.installDialog));
   for (const [option, target] of SETTINGS_OPTIONS)
     option.addEventListener('click', () => {
       if (!elements.settingsDialog.open) return;

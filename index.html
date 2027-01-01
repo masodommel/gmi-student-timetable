@@ -9,6 +9,10 @@
       content="Choose your GMI class, view your weekly timetable, and export it to your own calendar."
     />
     <title>GMI Student Timetable</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Timetable" />
     <script src="./theme-boot.js"></script>
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./app.js"></script>
@@ -442,7 +446,23 @@
           <span class="settings-option-icon" data-icon="upload"></span>
           <span class="settings-option-copy"><strong>Open a timetable file</strong></span>
         </button>
+        <button id="install-button" class="settings-option" aria-haspopup="dialog" aria-label="Install app">
+          <span class="settings-option-icon" data-icon="download"></span>
+          <span class="settings-option-copy"><strong>Install app</strong></span>
+        </button>
       </div>
+    </dialog>
+    <dialog id="install-dialog" class="dialog" aria-labelledby="install-title">
+      <div class="dialog-heading">
+        <h2 id="install-title">Install app</h2>
+        <button class="icon-button close-dialog" aria-label="Close install steps">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <p class="dialog-description">
+        Open your timetable from your home screen. It still needs an internet connection.
+      </p>
+      <ol id="install-steps" class="install-steps"></ol>
     </dialog>
     <dialog id="privacy-dialog" class="dialog" aria-labelledby="privacy-title">
       <div class="dialog-heading">

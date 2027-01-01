@@ -16,6 +16,14 @@ const publicDirectory = new URL('public/', root);
 const stylesDirectory = new URL('styles/', root);
 
 const REQUIRED_ASSETS = ['index.html', 'app.js', 'worker.js', 'theme-boot.js', 'styles.css', 'gmi-logo.avif'];
+const INSTALL_ASSETS = [
+  'manifest.webmanifest',
+  'favicon.svg',
+  'icon-192.png',
+  'icon-512.png',
+  'icon-maskable.png',
+  'apple-touch-icon.png',
+];
 
 async function copyPublic(source: URL, destination: URL): Promise<void> {
   for (const entry of await readdir(source, { withFileTypes: true })) {
@@ -59,7 +67,8 @@ async function sourceStyles(): Promise<string> {
 }
 
 async function verify(): Promise<void> {
-  for (const name of REQUIRED_ASSETS) await assert.doesNotReject(bytes(new URL(name, dist)), `Missing dist/${name}`);
+  for (const name of [...REQUIRED_ASSETS, ...INSTALL_ASSETS])
+    await assert.doesNotReject(bytes(new URL(name, dist)), `Missing dist/${name}`);
 
   const files = await walk(dist);
   for (const file of files) {

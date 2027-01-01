@@ -81,6 +81,7 @@ The original concept, timetable data recovery, DAV reading/writing, calendar gen
 - Class-only `.ics` export with import guidance for Google Calendar, Apple Calendar and Outlook.
 - Local import of compatible legacy `.dav` timetable files, plus experimental DAV editing/export.
 - Light and dark themes, accessibility preferences, and responsive layouts down to 320px.
+- Installable from **Settings → Install app**: opens from the home screen without the browser bar. It still needs an internet connection.
 - No student login, backend or uploads, your timetable files stay in the browser.
 
 The published schedule is a reconstruction, **not an official live timetable**. Confirm changes with your lecturer. All event times use `Asia/Kuala_Lumpur` (UTC+8).
@@ -240,6 +241,12 @@ To regenerate the lossless AVIF logo from `design/gmi-logo.png`:
 
 ```sh
 npm run optimize:logo
+```
+
+To regenerate the app icons from `design/app-icon.svg`:
+
+```sh
+npm run icons
 ```
 
 Raw DAV files remain in the private repository, and the original binary is never published.

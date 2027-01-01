@@ -1,0 +1,44 @@
+import { test, expect } from '@playwright/test';
+import { openSettings } from './qa-helpers.js';
+
+test('the manifest and its icons are served', async ({ page, request }) => {
+  await page.goto('./');
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  const manifest = await (await request.get(href!)).json();
+  expect(manifest.display).toBe('standalone');
+  const touchIcon = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href');
+  for (const src of [touchIcon!, ...manifest.icons.map((item: { src: string }) => item.src)])
+    expect((await request.get(src)).headers()['content-type'], src).toBe('image/png');
+});
+
+test('install steps match the device and return focus to settings', async ({ browser, baseURL }) => {
+  for (const [userAgent, step] of [
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1', 'Add to Home Screen'],
+    ['Mozilla/5.0 (Linux; Android 15) Chrome/150.0 Mobile Safari/537.36', 'Install app'],
+    ['Mozilla/5.0 (X11; Linux x86_64) Chrome/150.0 Safari/537.36', 'address bar'],
+  ]) {
+    const context = await browser.newContext({ userAgent, baseURL });
+    const page = await context.newPage();
+    await page.goto('./');
+    await openSettings(page, 'Install app');
+    await expect(page.locator('#install-steps')).toContainText(step);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#settings-button')).toBeFocused();
+    await context.close();
+  }
+});
+
+test('an available browser prompt is used instead of the steps', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(() => {
+    const event = new Event('beforeinstallprompt', { cancelable: true });
+    Object.assign(event, { prompt: async () => document.body.setAttribute('data-prompted', '') });
+    window.dispatchEvent(event);
+  });
+  await openSettings(page, 'Install app');
+  await expect(page.locator('body')).toHaveAttribute('data-prompted', '');
+  await expect(page.locator('#install-dialog')).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
+  await page.locator('#settings-button').click();
+  await expect(page.locator('#install-button')).toBeHidden();
+});
