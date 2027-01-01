@@ -50,6 +50,25 @@ The original concept, timetable data recovery, DAV reading/writing, calendar gen
 - Original project: https://github.com/lollllz/gmi-student-timetable
 - Original live app: https://lollllz.github.io/gmi-student-timetable/
 
+## Contributors
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/lollllz"><img src="https://github.com/lollllz.png?size=160" width="80" alt="" /><br /><strong>lollllz</strong></a><br />
+      <sub>Original author</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/masodommel"><img src="https://github.com/masodommel.png?size=160" width="80" alt="" /><br /><strong>dommel</strong></a><br />
+      <sub>Maintainer</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/jad-fahmi"><img src="https://github.com/jad-fahmi.png?size=160" width="80" alt="" /><br /><strong>Jad Fahmi</strong></a><br />
+      <sub>Contributor</sub>
+    </td>
+  </tr>
+</table>
+
 ## Features
 
 - Search and select a class or lecturer, your choice is remembered on the device.
